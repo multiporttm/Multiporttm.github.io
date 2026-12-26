@@ -11,3 +11,75 @@
 body {
   font-family: 'LandUIPro', sans-serif;
 }
+
+/* 3. Layout and colors */
+:root {
+  color-scheme: light dark;
+  --bg: #f8fafc;
+  --fg: #0f172a;
+  --muted: #55606e;
+  --card: #ffffff;
+  --border: #dfe3e8;
+  --link: #0066cc;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f141c;
+    --fg: #eef2f7;
+    --muted: #a3adba;
+    --card: #19202b;
+    --border: #2c3542;
+    --link: #5cacff;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  line-height: 1.55;
+}
+
+main { max-width: 760px; margin: 0 auto; padding: 48px 20px; }
+h1 { font-size: clamp(36px, 7vw, 56px); line-height: 1.1; margin: 0 0 16px; }
+h2 { margin: 48px 0 16px; }
+h3 { margin: 24px 0 8px; }
+a { color: var(--link); }
+code { overflow-wrap: anywhere; }
+.lead { font-size: 20px; }
+
+.button {
+  display: inline-block;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: #0066cc;
+  color: #fff;
+  text-decoration: none;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px;
+  padding: 0;
+  list-style: none;
+}
+
+.cards a {
+  display: block;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--card);
+  color: inherit;
+  text-decoration: none;
+}
+
+.cards a:hover { border-color: var(--link); }
+.cards strong { display: block; font-size: 18px; margin-bottom: 4px; }
+.cards span, footer { color: var(--muted); }
+.tagline { font-size: 24px; }
+footer { margin-top: 48px; border-top: 1px solid var(--border); font-size: 14px; }
